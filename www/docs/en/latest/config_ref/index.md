@@ -181,6 +181,28 @@ Examples:
 </widget>
 ```
 
+### Remote URLs and Security Considerations
+
+__WARNING__: While the `src` attribute accepts a remote URL (such as `https://example.com/index.html`), pointing the starting page to a remote server is strongly discouraged for production applications due to severe security vulnerabilities and app store policy violations.
+
+#### Security Risks
+
+* __Bridge Exposure to Remote Code__: In Apache Cordova, JavaScript code executed within the webview communicates directly with native device APIs through the Cordova bridge and installed plugins. If a remote website is loaded as the starting content, any vulnerability on the external server—such as cross-site scripting (XSS), server-side compromise, or insecure dependencies—allows malicious remote code to invoke native platform APIs on the end user's device (including camera, filesystem, contacts, and location data) with full app privileges.
+* __Network Dependency and Offline Failures__: Pointing `src` to a remote address makes the app completely dependent on network connectivity. If the user is offline or suffers from poor connectivity, the app will fail to load, resulting in a blank screen or connection error instead of a functional offline mobile experience.
+
+#### App Store Policies and Guidelines
+
+* __Apple App Store Review Guidelines__: Under Apple App Store Review Guideline 4.7 (HTML5 Games, Bots, etc.) and Guideline 2.5.2, apps may not download or run executable code that alters the primary purpose of the app or exposes native platform APIs to external code. Remotely loaded software must only use capabilities available in a standard WebKit view and must not attempt to extend or expose native device APIs to third-party software. Applications loading remote web pages that access native Cordova plugins are subject to rejection during App Store review.
+* __Google Play Developer Program Policy__: Google Play's Malicious Behavior policy prohibits applications from downloading executable code (such as JavaScript code with access to native platform capabilities) from sources other than Google Play. While code running in a standard web browser sandbox is permitted, Cordova exposes full native Android APIs to the webview runtime via the bridge.
+
+#### Recommended Architecture
+
+For optimal security, reliability, and store compliance:
+
+1. Always package all HTML, CSS, JavaScript, and client-side assets locally inside the `www` directory of your Cordova project.
+2. Use standard web communication APIs such as `fetch()` or `XMLHttpRequest` to exchange dynamic data with remote backend servers.
+3. Secure network requests by configuring the [Allow List](../guide/appdev/allowlist/index.html) and establishing a strict [Content Security Policy (CSP)](../guide/appdev/security/index.html).
+
 ## access
 
 Defines the external domains that the app is allowed to communicate with. When the access origin is set to "*", the app can access any server, but this can potentially create a security risk. It is recommended to explicitly specify the permitted URLs to ensure a secure configuration. For detailed instructions, please refer to the [Allow List Guide](../guide/appdev/allowlist/index.html).
