@@ -2241,6 +2241,8 @@ cordova platform add ios <span class="nt">--nosave</span>
 
 <p>An object listing the plugins currently installed in the project. Each key is a plugin&#39;s ID, and its value holds any CLI variables that were supplied when the plugin was installed (or an empty object if none were needed). Entries are added by <code>cordova plugin add &lt;plugin&gt;</code> and removed by <code>cordova plugin remove &lt;plugin&gt;</code>. Automatic saving can be turned off with the <a href="#cli---nosave-flag"><code>--nosave</code> flag</a>.</p>
 
+<p>Plugin authors declare variables and their optional defaults with <a href="../plugin_ref/spec.html#preference"><code>&lt;preference&gt;</code> elements in <code>plugin.xml</code></a>. Values supplied through <code>--variable</code> override those defaults. For an iOS example that uses a variable to select a Swift package dependency version, see <a href="../guide/platforms/ios/plugin.html#using-plugin-variables-in-packageswift">Using Plugin Variables in <code>Package.swift</code></a>.</p>
+
 <p>Examples:</p>
 
 <div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
