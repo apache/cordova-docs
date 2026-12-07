@@ -57,7 +57,7 @@
   <!-- End Matomo Code -->
   
 
-</head>
+<style>.markdown-alert{padding:.5rem 1rem;margin-bottom:1rem;color:inherit;border-left:.25em solid #30363d}.markdown-alert>:first-child{margin-top:0}.markdown-alert>:last-child{margin-bottom:0}.markdown-alert .markdown-alert-title{display:flex;font-weight:500;align-items:center;line-height:1}.markdown-alert svg{margin-right:.5rem!important}.markdown-alert svg path{fill:currentColor}.markdown-alert.markdown-alert-note{border-left-color:#4493f8}.markdown-alert.markdown-alert-note .markdown-alert-title{color:#4493f8}.markdown-alert.markdown-alert-important{border-left-color:#ab7df8}.markdown-alert.markdown-alert-important .markdown-alert-title{color:#ab7df8}.markdown-alert.markdown-alert-warning{border-left-color:#9e6a03}.markdown-alert.markdown-alert-warning .markdown-alert-title{color:#d29922}.markdown-alert.markdown-alert-tip{border-left-color:#238636}.markdown-alert.markdown-alert-tip .markdown-alert-title{color:#3fb950}.markdown-alert.markdown-alert-caution{border-left-color:#da3633}.markdown-alert.markdown-alert-caution .markdown-alert-title{color:#f85149}</style></head>
 
 <body>
     <header>
@@ -2164,6 +2164,7 @@
           <li><a href="#supporting-swift-package-manager-spm">Supporting Swift Package Manager (SPM)</a>
             <ul>
               <li><a href="#creating-spms-packageswift-file">Creating SPM&#39;s <code>Package.swift</code> File</a></li>
+              <li><a href="#using-plugin-variables-in-packageswift">Using Plugin Variables in <code>Package.swift</code></a></li>
               <li><a href="#add-generated-files-to-gitignore">Add Generated Files To <code>.gitignore</code></a></li>
             </ul>
           </li>
@@ -2460,6 +2461,34 @@ On top of the SPM declaration, be sure to also refer to the section titled <a hr
     <span class="p">)</span>
 <span class="p">]</span>
 </code></pre></div></div>
+
+<h4>Using Plugin Variables in <code>Package.swift</code></h4>
+
+<p>Starting with cordova-ios 8.2.0, plugin variables can be referenced in <code>Package.swift</code> using <code>$VARIABLE_NAME</code>. When installing the plugin, Cordova replaces these references in the copied package manifest with the installation values. Values supplied with the CLI&#39;s <code>--variable</code> option override the defaults declared by <a href="../../../plugin_ref/spec.html#preference"><code>&lt;preference&gt;</code> elements in <code>plugin.xml</code></a>.</p>
+
+<p>For example, declare an SDK version in <code>plugin.xml</code>:</p>
+
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;platform</span> <span class="na">name=</span><span class="s">"ios"</span> <span class="na">package=</span><span class="s">"swift"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;preference</span> <span class="na">name=</span><span class="s">"SDK_VERSION"</span> <span class="na">default=</span><span class="s">"1.0.0"</span> <span class="nt">/&gt;</span>
+<span class="nt">&lt;/platform&gt;</span>
+</code></pre></div></div>
+
+<p>Then reference it in the <code>dependencies</code> array of <code>Package.swift</code> (replace the example URL with your SDK&#39;s repository):</p>
+
+<div class="language-swift highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="o">.</span><span class="nf">package</span><span class="p">(</span><span class="nv">url</span><span class="p">:</span> <span class="s">"https://github.com/example/example-sdk.git"</span><span class="p">,</span> <span class="nv">exact</span><span class="p">:</span> <span class="s">"$SDK_VERSION"</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p>Installing the plugin without an override uses <code>1.0.0</code>. To use a different version:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>cordova plugin add cordova-plugin-example <span class="nt">--variable</span> <span class="nv">SDK_VERSION</span><span class="o">=</span>1.2.0
+</code></pre></div></div>
+
+<p>The copied <code>Package.swift</code> will contain <code>exact: "1.2.0"</code>. The CLI saves the supplied variable under <a href="../../../package_ref/index.html#cordovaplugins"><code>cordova.plugins</code> in the application&#39;s <code>package.json</code></a>, unless <code>--nosave</code> is used.</p>
+
+<p>Substitution occurs when Cordova copies the plugin into the iOS project&#39;s <code>packages</code> directory. It does not modify the plugin&#39;s original <code>Package.swift</code>, and does not apply to plugins installed with <code>--link</code>.</p>
+
+<div class="markdown-alert markdown-alert-note"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-info" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg> Note</p><p><strong>For plugin authors:</strong> Cordova plugin variables cannot be used if your plugin repository is also a standalone Swift package. Cordova plugin variables would cause failures in reading the <code>Package.swift</code> file.</p>
+</div>
 
 <h4>Add Generated Files To <code>.gitignore</code></h4>
 

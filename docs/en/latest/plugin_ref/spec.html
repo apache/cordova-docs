@@ -3062,6 +3062,8 @@ a <code>&lt;preference&gt;</code> tag.
 The CLI checks that these required preferences are passed in.  If not, it should warn the user how to pass the variable in and exit with a non-zero code.
 Preferences can be referenced elsewhere in <code>plugin.xml</code> using the syntax <code>$PREFERENCE_NAME</code>.</p>
 
+<p>Use <code>cordova plugin add &lt;plugin&gt; --variable PREFERENCE_NAME=value</code> to supply a value that overrides the default. The CLI saves supplied variables under <a href="../package_ref/index.html#cordovaplugins"><code>cordova.plugins</code> in the application&#39;s <code>package.json</code></a>, unless <code>--nosave</code> is used. For using these variables in an iOS Swift package manifest, see <a href="../guide/platforms/ios/plugin.html#using-plugin-variables-in-packageswift">Using Plugin Variables in <code>Package.swift</code></a>.</p>
+
 <table>
   <thead>
     <tr>
