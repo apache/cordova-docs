@@ -206,7 +206,7 @@
       customName: cordova-plugin-battery-status
 
 - package: cordova-plugin-camera
-  version: 7.0.0
+  version: 8.0.0
   downloadDir: plugins
   tarballs:
     # - type: source
@@ -217,17 +217,20 @@
       extension: tgz
       customName: cordova-plugin-camera
 
-- package: cordova-plugin-device-motion
-  version: 1.0.0.
-  downloadDir: plugins
-  tarballs:
-    # - type: source
-    #   extension: tar.gz
-    # - type: source
-    #   extension: zip
-    - type: npm
-      extension: tgz
-      customName: cordova-plugin-device-motion
+# @TODO Uncomment once package is released.
+# This package was archived in the past but never re-released since
+# it was restored. Last known release is located in the archives.
+# - package: cordova-plugin-device-motion
+#   version: 2.0.1
+#   downloadDir: plugins
+#   tarballs:
+#     - type: source
+#       extension: tar.gz
+#     - type: source
+#       extension: zip
+#     - type: npm
+#       extension: tgz
+#       customName: cordova-plugin-device-motion
 
 - package: cordova-plugin-device-orientation
   version: 3.0.0
@@ -254,7 +257,7 @@
       customName: cordova-plugin-device
 
 - package: cordova-plugin-dialogs
-  version: 8.1.3
+  version: 2.0.2
   downloadDir: plugins
   tarballs:
     # - type: source
@@ -277,7 +280,7 @@
       extension: tgz
 
 - package: cordova-plugin-file
-  version: 1.0.0
+  version: 8.1.3
   downloadDir: plugins
   tarballs:
     # - type: source
@@ -289,7 +292,7 @@
       customName: cordova-plugin-file
 
 - package: cordova-plugin-geolocation
-  version: 4.1.0
+  version: 5.0.0
   downloadDir: plugins
   tarballs:
     # - type: source
