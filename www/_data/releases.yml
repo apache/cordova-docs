@@ -29,6 +29,18 @@
 # Once all packages contain source artifacts and follow the
 # proper naming convention, this comment block can be removed.
 
+- package: cordova-cli
+  version: 13.0.0
+  downloadDir: tools
+  tarballs:
+    # - type: source
+    #   extension: tar.gz
+    # - type: source
+    #   extension: zip
+    - type: npm
+      extension: tgz
+      customName: cordova
+
 - package: cordova-common
   version: 6.0.0
   downloadDir: tools
