@@ -977,11 +977,13 @@ To allow clear text communication again, set the `android:usesCleartextTraffic` 
 
 ```xml
 <platform name="android">
-  <edit-config file="app/src/main/AndroidManifest.xml" mode="merge" target="/manifest/application">
+  <edit-config file="AndroidManifest.xml" mode="merge" target="/manifest/application">
       <application android:usesCleartextTraffic="true" />
   </edit-config>
 </platform>
 ```
+
+Cordova resolves `file="AndroidManifest.xml"` to `app/src/main/AndroidManifest.xml` within the Android platform project (`platforms/android/app/src/main/AndroidManifest.xml` in a standard CLI project). See the [plugin specification](../../../plugin_ref/spec.html#config-file) for details. The `target` attribute selects the `<application>` element inside that file.
 
 And also you need to add Android XML namespace `xmlns:android="http://schemas.android.com/apk/res/android"` to your widget tag in the same `config.xml`.
 

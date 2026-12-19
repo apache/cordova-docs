@@ -321,6 +321,8 @@ target<br />{% cdv_vartype string %}| The file to be modified, and the path rela
 parent<br />{% cdv_vartype string %}| An XPath selector referencing the parent of the elements to be added to the config file. If you use absolute selectors, you can use a wildcard (`*`) to specify the root element, e.g., `/*/plugins`. If the selector does not resolve to a child of the specified document, the tool stops and reverses the installation process, issues a warning, and exits with a non-zero code. <br/> For `plist` files, the `parent` determines under what parent key the specified XML should be inserted.
 after<br />{% cdv_vartype string %}| A prioritized list of accepted siblings after which to add the XML snippet. Useful for specifying changes in files which require strict ordering of XML elements.
 
+On Android, use `target="AndroidManifest.xml"` to modify the manifest. Cordova first checks for `AndroidManifest.xml` in the Android platform project root. If it is not there, Cordova resolves the filename to `app/src/main/AndroidManifest.xml` relative to that root. In a standard Cordova CLI project, this is `platforms/android/app/src/main/AndroidManifest.xml`.
+
 Examples:
 
 For XML:
@@ -353,6 +355,8 @@ Attributes | Description
 file<br />{% cdv_vartype string %}| The file to be modified, and the path relative to the root of the Cordova project. If the specified file does not exist, the tool ignores the configuration change and continues installation. <br/> The target can include wildcard (`*`) elements. In this case, the CLI recursively searches through the project directory structure and uses the first match. <br/> On iOS, the location of configuration files relative to the project directory root is not known, so specifying a target of `config.xml` resolves to `cordova-ios-project/MyAppName/config.xml`.
 target<br />{% cdv_vartype string %}| An XPath selector referencing the target element to make attribute modifications to. If you use absolute selectors, you can use a wildcard (`*`) to specify the root element, e.g., `/*/plugins`. If the selector does not resolve to a child of the specified document, the tool stops and reverses the installation process, issues a warning, and exits with a non-zero code.
 mode<br />{% cdv_vartype string %}| The mode that determines what type of attribute modifications will be made. <br/> `merge` - Adds the specified attributes to the target element. Will replace the attribute values if the specified attributes already exist in the target element. <br/> `overwrite` - Replaces all attributes in the target element with the attributes specified.
+
+On Android, use `file="AndroidManifest.xml"` for the same [manifest path resolution as `config-file`](#config-file). For `edit-config`, the `target` attribute is an XPath selector within the manifest, such as `/manifest/application`, rather than a filename.
 
 Example:
 
