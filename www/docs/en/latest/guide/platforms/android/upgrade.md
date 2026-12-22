@@ -27,10 +27,10 @@ Most of these instructions apply to projects created with an older set
 of command-line tools that precede the `cordova` CLI utility. See [The Command-Line Interface](../../cli/index.html) for information how to update the
 version of the CLI.
 
-## Migrating from Gradle 8 to Gradle 9
+## Upgrading to 16.x.x
 
-Use this section when upgrading to a version of Cordova Android that uses
-Gradle 9 and Android Gradle Plugin (AGP) 9. Check the
+Cordova Android 16 upgrades Gradle and the Android Gradle Plugin (AGP)
+from version 8 to version 9. Check the
 [Android platform guide](index.html#android-api-level-support) for the build
 tools that ship with your release.
 
