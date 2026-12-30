@@ -34,11 +34,11 @@ For details on the CLI, see [Cordova CLI Reference][cli].
 
 ## Requirements and Support
 
-Apple® tools used for building iOS applications can only operate within the macOS environment. If you develop on Windows or Linux, you can run automated iOS builds on macOS CI runners (such as GitHub Actions, free for public repositories) or rent a cloud Mac when you need Xcode interactively. Xcode®, the primary tool for iOS application development, incorporates the iOS SDK (Software Development Kit). For submission to the Apple App Store℠, apps must be built using the most recent versions of these Apple tools.
+Apple® tools used for building iOS applications can only operate within the macOS environment. Xcode®, the primary tool for iOS application development, incorporates the iOS SDK (Software Development Kit). If you develop on Windows or Linux, you can run automated iOS builds on macOS CI runners or access a Mac remotely to use Xcode interactively.
 
 You can evaluate many Cordova features by utilizing the iOS simulator integrated with the iOS SDK and Xcode. However, testing all of an app's device-specific functionalities requires an actual device before final submission to the App Store.
 
-The table below outlines Cordova-iOS's local tooling minimums by version. For App Store Connect uploads, Apple requires Xcode 26 or later with the iOS 26 SDK (since April 28, 2026); verify current requirements in Apple's [SDK minimum requirements](https://developer.apple.com/support/upcoming-requirements/requirement-20260428a/) and [Xcode system requirements](https://developer.apple.com/xcode/system-requirements/).
+The table below lists the minimum tooling requirements for each Cordova-iOS version. Before uploading an app to App Store Connect, check Apple's [Xcode and SDK requirements](https://developer.apple.com/support/upcoming-requirements/) and [guidance on submitting apps to the App Store](https://developer.apple.com/app-store/submitting/). For macOS compatibility and supported SDKs, see Apple's [Xcode system requirements](https://developer.apple.com/xcode/system-requirements/).
 
 <table>
     <thead>
