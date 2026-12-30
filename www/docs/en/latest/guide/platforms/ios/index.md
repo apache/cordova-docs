@@ -34,11 +34,11 @@ For details on the CLI, see [Cordova CLI Reference][cli].
 
 ## Requirements and Support
 
-Apple® tools used for building iOS applications can only operate within the macOS environment. Xcode®, the primary tool for iOS application development, incorporates the iOS SDK (Software Development Kit). For submission to the Apple App Store℠, apps must be built using the most recent versions of these Apple tools.
+Apple® tools used for building iOS applications can only operate within the macOS environment. If you develop on Windows or Linux, you can run automated iOS builds on macOS CI runners (such as GitHub Actions, free for public repositories) or rent a cloud Mac when you need Xcode interactively. Xcode®, the primary tool for iOS application development, incorporates the iOS SDK (Software Development Kit). For submission to the Apple App Store℠, apps must be built using the most recent versions of these Apple tools.
 
 You can evaluate many Cordova features by utilizing the iOS simulator integrated with the iOS SDK and Xcode. However, testing all of an app's device-specific functionalities requires an actual device before final submission to the App Store.
 
-The table below outlines Cordova-iOS's prerequisites by version. Additionally, Xcode has its own set of system requirements and it is advisable to refer to the [Minimum requirements and supported SDKs](https://developer.apple.com/support/xcode/#:~:text=Minimum%20requirements%20and%20supported%C2%A0SDKs) documentation for verification.
+The table below outlines Cordova-iOS's local tooling minimums by version. For App Store Connect uploads, Apple requires Xcode 26 or later with the iOS 26 SDK (since April 28, 2026); verify current requirements in Apple's [SDK minimum requirements](https://developer.apple.com/support/upcoming-requirements/requirement-20260428a/) and [Xcode system requirements](https://developer.apple.com/xcode/system-requirements/).
 
 <table>
     <thead>
@@ -106,7 +106,7 @@ The table below outlines Cordova-iOS's prerequisites by version. Additionally, X
 
 There are two ways to download Xcode:
 
-* from the [App Store](https://itunes.apple.com/us/app/xcode/id497799835?mt=12),
+* from the [App Store](https://apps.apple.com/us/app/xcode/id497799835?mt=12),
   available by searching for "Xcode" in the __App Store__ application.
 
 * from [Apple Developer Downloads](https://developer.apple.com/downloads/index.action),
